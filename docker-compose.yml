@@ -1,0 +1,49 @@
+name: fiscaliza-bh
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fiscaliza}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fiscaliza}
+      POSTGRES_DB: ${POSTGRES_DB:-fiscaliza}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: 'false'
+      ES_JAVA_OPTS: ${ES_JAVA_OPTS:--Xms512m -Xmx512m}
+    ports:
+      - '${ES_PORT:-9200}:9200'
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fs http://localhost:9200/_cluster/health || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  # LLM opcional em CPU para máquinas sem GPU utilizável (ver docs/adr/0004).
+  # Subir com: docker compose --profile ai-cpu up
+  ollama-cpu:
+    image: ollama/ollama:latest
+    profiles: ['ai-cpu']
+    ports:
+      - '11434:11434'
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  postgres-data:
+  es-data:
+  ollama-data:
