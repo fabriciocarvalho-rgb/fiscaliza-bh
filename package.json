@@ -1,0 +1,37 @@
+{
+  "name": "fiscaliza-bh",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Auditable natural-language queries over Belo Horizonte city expenses (2022+).",
+  "license": "MIT",
+  "author": "Fabricio Carvalho",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "backend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@fiscaliza-bh/shared && npm run build --workspace=@fiscaliza-bh/backend",
+    "dev:backend": "npm run dev --workspace=@fiscaliza-bh/backend",
+    "typecheck": "npm run build --workspace=@fiscaliza-bh/shared && npm run typecheck --workspace=@fiscaliza-bh/backend",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build --workspace=@fiscaliza-bh/shared && npm run test --workspace=@fiscaliza-bh/backend",
+    "test:cov": "npm run build --workspace=@fiscaliza-bh/shared && npm run test:cov --workspace=@fiscaliza-bh/backend"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^22.13.0",
+    "@vitest/coverage-v8": "^3.0.6",
+    "eslint": "^9.20.0",
+    "eslint-config-prettier": "^10.0.1",
+    "prettier": "^3.5.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.0",
+    "vitest": "^3.0.6"
+  }
+}
