@@ -55,13 +55,14 @@ flowchart LR
 ## Documentação e decisões técnicas
 
 - [Especificação técnica v1.0](docs/specification.md)
+- [Dicionário de dados e perfilamento empírico (2022–2026)](docs/data-dictionary.md)
 - [Registros de decisão de arquitetura (ADRs)](docs/adr/README.md)
 
 ## Roadmap
 
 | Release | Entrega                                                                    | Status |
 | ------- | -------------------------------------------------------------------------- | ------ |
-| Fase 0  | Manifesto SHA-256, download em streaming e dicionário de dados (2022–2026) | ⏳     |
+| Fase 0  | Manifesto SHA-256, download em streaming e dicionário de dados (2022–2026) | ✅     |
 | v0.1.0  | Importação idempotente da base oficial no PostgreSQL                       | ⏳     |
 | v0.2.0  | API de consultas determinísticas multi-exercício                           | ⏳     |
 | v0.3.0  | Busca textual e interface com gráficos                                     | ⏳     |

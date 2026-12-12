@@ -55,13 +55,14 @@ flowchart LR
 ## Documentation & architecture decisions
 
 - [Technical specification v1.0](docs/specification.md) (PT)
+- [Data dictionary & empirical profiling (2022–2026)](docs/data-dictionary.md) (PT)
 - [Architecture Decision Records (ADRs)](docs/adr/README.md) (PT)
 
 ## Roadmap
 
 | Release | Deliverable                                                          | Status |
 | ------- | -------------------------------------------------------------------- | ------ |
-| Phase 0 | SHA-256 manifest, streaming downloader & data dictionary (2022–2026) | ⏳     |
+| Phase 0 | SHA-256 manifest, streaming downloader & data dictionary (2022–2026) | ✅     |
 | v0.1.0  | Idempotent PostgreSQL import pipeline                                | ⏳     |
 | v0.2.0  | Multi-year deterministic query API                                   | ⏳     |
 | v0.3.0  | Full-text search and UI with charts                                  | ⏳     |
