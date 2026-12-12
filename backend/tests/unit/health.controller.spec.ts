@@ -1,3 +1,8 @@
+/**
+ * @module tests/unit/health.controller
+ * Suíte unitária do módulo de saúde (`HealthController`) e da validação padrão de variáveis de ambiente (`loadEnv`).
+ */
+
 import 'reflect-metadata';
 import { HealthResponseSchema } from '@fiscaliza-bh/shared';
 import { Test } from '@nestjs/testing';

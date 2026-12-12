@@ -16,6 +16,7 @@ export default defineConfig(
     ],
   },
   eslint.configs.recommended,
+  // Habilita regras estritas baseadas no TypeChecker para capturar erros de tipo em tempo de lint.
   ...tseslint.configs.strictTypeChecked,
   {
     languageOptions: {
@@ -25,6 +26,7 @@ export default defineConfig(
       },
     },
     rules: {
+      // Permite classes vazias decoradas, padrão idiomático em módulos do NestJS (ex.: AppModule).
       '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
       '@typescript-eslint/restrict-template-expressions': [
         'error',
@@ -33,6 +35,7 @@ export default defineConfig(
     },
   },
   {
+    // Desativa checagens baseadas em tipos para arquivos JavaScript de configuração (ex.: este arquivo).
     files: ['**/*.{js,mjs,cjs}'],
     ...tseslint.configs.disableTypeChecked,
   },

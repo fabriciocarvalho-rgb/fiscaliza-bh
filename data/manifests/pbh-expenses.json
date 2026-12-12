@@ -1,0 +1,40 @@
+{
+  "dataset_id": "despesa-consolidada-em-tempo-real",
+  "title": "Despesa Consolidada, em Tempo Real — Município de Belo Horizonte",
+  "publisher": "Secretaria Municipal de Fazenda (SMFA) — Prefeitura de Belo Horizonte",
+  "portal_url": "https://dados.pbh.gov.br/dataset/despesa-consolidada-em-tempo-real",
+  "snapshot_date": "2026-12-11",
+  "years_covered": [2022, 2023, 2024, 2025, 2026],
+  "files": [
+    {
+      "id": "consolidated_expenses_csv",
+      "role": "primary_data",
+      "file_name": "dados_abertos_despesas_a_partir_2022.csv",
+      "format": "CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "source_url": "https://ckan.pbh.gov.br/dataset/21d46138-1be3-4f20-a122-7424c59034f0/resource/2778461f-ff1c-49f0-ba58-731169122b7d/download/dados_abertos_despesas_a_partir_2022.csv",
+      "release_url": null,
+      "is_dynamic_upstream": true,
+      "last_modified": "Fri, 11 Dec 2026 13:12:58 GMT",
+      "size_bytes": 666827329,
+      "sha256": "a182f5e037f11475f7cb2a73225945badfebe70ebb371da28b3e954d2d2de37b",
+      "row_count": 707475
+    },
+    {
+      "id": "data_dictionary_pdf",
+      "role": "documentation",
+      "file_name": "dicionario-de-dados-despesas-v4.pdf",
+      "format": "PDF",
+      "encoding": null,
+      "delimiter": null,
+      "source_url": "https://ckan.pbh.gov.br/dataset/21d46138-1be3-4f20-a122-7424c59034f0/resource/7d932886-2800-44eb-afff-b076c54acf49/download/dicionario-de-dados-despesas-v4.pdf",
+      "release_url": null,
+      "is_dynamic_upstream": false,
+      "last_modified": null,
+      "size_bytes": 104324,
+      "sha256": "5844702fef885b247d0529601bc624ebaab06820a9060cfbbdc0add66be03a9f",
+      "row_count": null
+    }
+  ]
+}
