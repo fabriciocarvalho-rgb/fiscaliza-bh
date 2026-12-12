@@ -1,5 +1,22 @@
+/**
+ * @module manifest
+ * Contratos de validação do manifesto oficial de dados da Prefeitura de Belo Horizonte (PBH).
+ * Define os metadados de procedência e os hashes SHA-256 usados para garantir integridade local.
+ */
+
 import { z } from 'zod';
 
+/**
+ * Esquema Zod para cada arquivo listado no manifesto de dataset.
+ *
+ * Campos principais:
+ * - `role`: papel do artefato (`primary_data` para a base tabular, `documentation` para o dicionário).
+ * - `source_url`: URL canônica no portal de dados abertos (CKAN) da PBH.
+ * - `release_url`: espelho imutável opcional (ex.: GitHub Releases), priorizado quando disponível.
+ * - `is_dynamic_upstream`: indica se a origem é regenerada periodicamente pela PBH (exige `--update-manifest` quando o hash muda).
+ * - `sha256`: resumo criptográfico esperado (64 caracteres hexadecimais em minúsculas).
+ * - `row_count`: quantidade de linhas de dados no CSV (descontando o cabeçalho), quando aplicável.
+ */
 export const ManifestFileEntrySchema = z.object({
   id: z.string().min(1),
   role: z.enum(['primary_data', 'documentation']),
@@ -16,6 +33,10 @@ export const ManifestFileEntrySchema = z.object({
   row_count: z.number().int().nonnegative().nullable().default(null),
 });
 
+/**
+ * Esquema Zod do manifesto completo de um conjunto de dados oficial (`data/manifests/*.json`).
+ * Agrupa identificação do dataset, data do snapshot (`YYYY-MM-DD`), exercícios cobertos e arquivos.
+ */
 export const DatasetManifestSchema = z.object({
   dataset_id: z.string().min(1),
   title: z.string().min(1),
@@ -26,5 +47,12 @@ export const DatasetManifestSchema = z.object({
   files: z.array(ManifestFileEntrySchema).min(1),
 });
 
+/**
+ * Metadados e parâmetros de verificação de um arquivo individual do manifesto.
+ */
 export type ManifestFileEntry = z.infer<typeof ManifestFileEntrySchema>;
+
+/**
+ * Estrutura completa e validada de um manifesto de dataset do Fiscaliza BH.
+ */
 export type DatasetManifest = z.infer<typeof DatasetManifestSchema>;

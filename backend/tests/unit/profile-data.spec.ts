@@ -1,9 +1,18 @@
+/**
+ * @module tests/unit/profile-data
+ * Suíte unitária do perfilador (`ingestion/profiler`): parsing monetário brasileiro e datas US,
+ * deduplicação contábil de empenhos, tolerância a aspas não fechadas e detecção de CPF em texto livre.
+ */
+
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { parseBrDecimal, parseUsDateIso, profileCsv } from '../../src/ingestion/profiler';
 
+/**
+ * Cabeçalho real com as 63 colunas do arquivo consolidado de despesas da PBH.
+ */
 const HEADER = [
   '#EXERCICIO',
   'ANO_EMPENHO',
@@ -70,6 +79,9 @@ const HEADER = [
   'NOME_FONTE_SINTETICA',
 ];
 
+/**
+ * Constrói uma linha CSV sintética com todas as 63 colunas oficiais, permitindo sobrescrever campos específicos.
+ */
 function makeRow(overrides: Record<string, string>): string {
   const cols: Record<string, string> = {};
   for (const col of HEADER) {

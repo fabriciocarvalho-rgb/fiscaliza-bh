@@ -1,10 +1,29 @@
+/**
+ * @module ingestion/profiler
+ * Perfilador empírico em streaming para o CSV consolidado de despesas da PBH (SIAFIC).
+ * Apura volumetria, nulidade, exposição de CPFs (LGPD) e totais contábeis por exercício
+ * utilizando `decimal.js` (conforme ADR-0002) para evitar imprecisões de ponto flutuante.
+ */
+
 import Decimal from 'decimal.js';
 import { createReadStream, promises as fs } from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 
+/**
+ * Expressão regular para detectar CPFs formatados (`000.000.000-00`) em campos de texto livre,
+ * subsidiando o mapeamento de riscos de privacidade (LGPD).
+ */
 const CPF_IN_TEXT_RE = /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/;
 
+/**
+ * Resumo estatístico e contábil consolidado para um exercício fiscal (`EXERCICIO`).
+ *
+ * Atenção à regra contábil do SIAFIC:
+ * - `dedup_committed_amount`: soma o valor empenhado apenas uma vez por chave composta do empenho.
+ * - `raw_repeated_committed_amount`: soma bruta sem deduplicação, que superestima o empenhado
+ *   quando um mesmo empenho se repete em múltiplas linhas de liquidação/pagamento parcial.
+ */
 export interface FiscalYearSummary {
   rows: number;
   rows_with_payment_order: number;
@@ -21,6 +40,9 @@ export interface FiscalYearSummary {
   paid_order_amount: string;
 }
 
+/**
+ * Relatório estruturado resultante do perfilamento completo do arquivo CSV da PBH.
+ */
 export interface ProfileReport {
   file_name: string;
   size_bytes: number;
@@ -36,6 +58,9 @@ export interface ProfileReport {
   top_15_agencies_by_paid_amount: Array<{ agency: string; paid_order_amount: string }>;
 }
 
+/**
+ * Acumulador interno por exercício usado durante a varredura linha a linha do CSV.
+ */
 interface YearAccumulator {
   rows: number;
   rowsWithPayment: number;
@@ -51,6 +76,12 @@ interface YearAccumulator {
   maxPaymentDate: string | null;
 }
 
+/**
+ * Converte uma string numérica no padrão brasileiro (ex.: `1.234,56`) em {@link Decimal}.
+ *
+ * @param raw Texto bruto da célula CSV.
+ * @returns Instância de `Decimal` (retorna `0` quando a célula estiver vazia).
+ */
 export function parseBrDecimal(raw: string): Decimal {
   const text = raw.trim();
   if (!text) {
@@ -60,6 +91,12 @@ export function parseBrDecimal(raw: string): Decimal {
   return new Decimal(normalized);
 }
 
+/**
+ * Converte data no formato norte-americano exportado pelo CKAN (`MM/DD/YYYY ...`) para `YYYY-MM-DD`.
+ *
+ * @param raw Texto bruto da coluna de data.
+ * @returns Data no padrão ISO `YYYY-MM-DD` ou `null` quando ausente/inválida.
+ */
 export function parseUsDateIso(raw: string): string | null {
   const text = raw.trim();
   if (text.length < 10 || text[2] !== '/' || text[5] !== '/') {
@@ -74,6 +111,14 @@ export function parseUsDateIso(raw: string): string | null {
   return `${year}-${month}-${day}`;
 }
 
+/**
+ * Obtém o índice posicional de uma coluna obrigatória no cabeçalho do CSV.
+ *
+ * @param indexMap Mapa de nome normalizado da coluna para índice baseado em zero.
+ * @param name Nome esperado da coluna.
+ * @returns Índice da coluna no array de campos da linha.
+ * @throws {Error} Caso a coluna obrigatória não exista no cabeçalho.
+ */
 function getColumnIndex(indexMap: Map<string, number>, name: string): number {
   const pos = indexMap.get(name);
   if (pos === undefined) {
@@ -82,6 +127,13 @@ function getColumnIndex(indexMap: Map<string, number>, name: string): number {
   return pos;
 }
 
+/**
+ * Recupera ou inicializa o acumulador contábil de um exercício fiscal específico.
+ *
+ * @param map Mapa indexado pelo exercício (ex.: `'2025'`).
+ * @param yearKey Código do exercício extraído da linha.
+ * @returns Acumulador pronto para receber agregações do exercício.
+ */
 function getOrCreateYear(map: Map<string, YearAccumulator>, yearKey: string): YearAccumulator {
   let acc = map.get(yearKey);
   if (!acc) {
@@ -104,6 +156,13 @@ function getOrCreateYear(map: Map<string, YearAccumulator>, yearKey: string): Ye
   return acc;
 }
 
+/**
+ * Executa o perfilamento empírico completo de um arquivo CSV da Despesa Consolidada da PBH.
+ * Processa o arquivo em streaming com consumo limitado de memória para suportar bases >600 MB.
+ *
+ * @param csvPath Caminho do arquivo CSV bruto local.
+ * @returns Relatório consolidado com métricas de qualidade, nulidade, LGPD e totais por exercício.
+ */
 export async function profileCsv(csvPath: string): Promise<ProfileReport> {
   const stat = await fs.stat(csvPath);
   const years = new Map<string, YearAccumulator>();
@@ -138,6 +197,7 @@ export async function profileCsv(csvPath: string): Promise<ProfileReport> {
 
   for await (const rawLine of rl) {
     if (columns.length === 0) {
+      // Remove o BOM UTF-8 (\uFEFF) e o prefixo '#' presente na primeira coluna (#EXERCICIO).
       const cleanHeaderLine = rawLine.replace(/^\uFEFF/, '');
       columns = cleanHeaderLine.split(';').map((col) => col.replace(/^#+/, '').trim());
       colCount = columns.length;
@@ -169,7 +229,8 @@ export async function profileCsv(csvPath: string): Promise<ProfileReport> {
       continue;
     }
 
-    // Divisão direta por ';' sem quoting CSV (QUOTE_NONE) devido a aspas não fechadas na fonte.
+    // Divisão direta por ';' sem quoting CSV (QUOTE_NONE) devido a aspas não fechadas na fonte
+    // oficial da PBH, que quebrariam parsers RFC 4180 tradicionais.
     const row = rawLine.split(';');
     totalRows += 1;
 
@@ -201,6 +262,8 @@ export async function profileCsv(csvPath: string): Promise<ProfileReport> {
     }
 
     acc.rawCommitted = acc.rawCommitted.plus(vEmp);
+    // Regra contábil do SIAFIC: o empenho é identificado pela chave composta e seu valor
+    // se repete nas linhas de liquidação parcial; registra apenas a primeira ocorrência.
     const empKey = `${(row[iAnoEmp] ?? '').trim()}|${(row[iUoEmp] ?? '').trim()}|${(row[iNumEmp] ?? '').trim()}`;
     if (!acc.committedByKey.has(empKey)) {
       acc.committedByKey.set(empKey, vEmp);
@@ -212,6 +275,7 @@ export async function profileCsv(csvPath: string): Promise<ProfileReport> {
 
     if ((row[iNumOp] ?? '').trim().length > 0) {
       acc.rowsWithPayment += 1;
+      // O formato ISO YYYY-MM-DD permite comparação lexicográfica direta de datas mínima e máxima.
       const isoDate = parseUsDateIso(row[iDtOp] ?? '');
       if (isoDate) {
         if (!acc.minPaymentDate || isoDate < acc.minPaymentDate) {
@@ -229,6 +293,7 @@ export async function profileCsv(csvPath: string): Promise<ProfileReport> {
     const prevAgencyTotal = agencyPaidTotals.get(uoLabel) ?? new Decimal('0');
     agencyPaidTotals.set(uoLabel, prevAgencyTotal.plus(vOp));
 
+    // Classifica o documento do credor apenas pelos dígitos (CNPJ = 14, CPF = 11, vazio ou atípico).
     const digits = (row[iDoc] ?? '').replace(/\D+/g, '');
     if (digits.length === 0) {
       docKinds.set('empty', (docKinds.get('empty') ?? 0) + 1);
@@ -244,6 +309,7 @@ export async function profileCsv(csvPath: string): Promise<ProfileReport> {
       acc.suppliers.add(digits);
     }
 
+    // Mapeia ocorrências de CPF exposto em texto livre para futuro mascaramento LGPD.
     if (CPF_IN_TEXT_RE.test(row[iJust] ?? '')) {
       cpfInDescriptionRows += 1;
     }

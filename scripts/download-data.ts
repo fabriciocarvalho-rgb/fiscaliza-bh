@@ -1,3 +1,17 @@
+/**
+ * @module scripts/download-data
+ * CLI para download em streaming e verificação de integridade SHA-256 dos arquivos listados
+ * no manifesto oficial da PBH (`data/manifests/pbh-expenses.json`).
+ *
+ * Flags suportadas:
+ * - `--verify-only`: apenas valida os arquivos já existentes em disco contra o manifesto.
+ * - `--from-origin`: força o uso da URL oficial (`source_url`) ignorando `release_url`.
+ * - `--force`: refaz o download mesmo quando o arquivo local já está íntegro.
+ * - `--update-manifest`: atualiza hash, tamanho, `last_modified` e `row_count` em fontes dinâmicas.
+ * - `--manifest <caminho>`: especifica um arquivo de manifesto alternativo.
+ * - `--raw-dir <diretorio>`: especifica o diretório de destino dos arquivos brutos.
+ */
+
 import { type ManifestFileEntry } from '@fiscaliza-bh/shared';
 import { createHash } from 'node:crypto';
 import { createWriteStream, promises as fs } from 'node:fs';
@@ -18,6 +32,9 @@ const PROGRESS_STEP_BYTES = 50 * 1024 * 1024; // 50 MiB
 const USER_AGENT =
   'FiscalizaBH-Downloader/0.1 (+https://github.com/fabriciocarvalho-rgb/fiscaliza-bh)';
 
+/**
+ * Opções normalizadas a partir dos argumentos de linha de comando.
+ */
 interface CliOptions {
   manifestPath: string;
   rawDir: string;
@@ -27,6 +44,12 @@ interface CliOptions {
   updateManifest: boolean;
 }
 
+/**
+ * Interpreta os argumentos recebidos via `process.argv` aplicando os valores padrão do repositório.
+ *
+ * @param argv Lista de argumentos após o caminho do script.
+ * @returns Estrutura com as opções resolvidas para execução.
+ */
 function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
     manifestPath: DEFAULT_MANIFEST,
@@ -59,6 +82,14 @@ function parseArgs(argv: string[]): CliOptions {
   return options;
 }
 
+/**
+ * Seleciona a URL de download priorizando o espelho imutável (`release_url`), salvo quando
+ * solicitado acesso direto à origem oficial (`preferOrigin = true`).
+ *
+ * @param entry Entrada do arquivo no manifesto.
+ * @param preferOrigin Quando `true`, ignora `release_url` e usa `source_url`.
+ * @returns URL escolhida para o download.
+ */
 function resolveDownloadUrl(entry: ManifestFileEntry, preferOrigin: boolean): string {
   if (!preferOrigin && entry.release_url) {
     return entry.release_url;
@@ -66,11 +97,20 @@ function resolveDownloadUrl(entry: ManifestFileEntry, preferOrigin: boolean): st
   return entry.source_url;
 }
 
+/**
+ * Baixa um arquivo via HTTP em streaming gravando em arquivo temporário `.part` e calculando
+ * o SHA-256 simultaneamente, promovendo para o destino final apenas após conclusão integral.
+ *
+ * @param url Endereço remoto do arquivo.
+ * @param destination Caminho final onde o arquivo deve ser salvo.
+ * @returns Hash SHA-256 calculado, tamanho em bytes e cabeçalho `last-modified` (se presente).
+ */
 async function streamDownload(
   url: string,
   destination: string,
 ): Promise<{ sha256: string; sizeBytes: number; lastModified: string | null }> {
   await fs.mkdir(path.dirname(destination), { recursive: true });
+  // Grava primeiro em `.part` para evitar arquivo final corrompido/parcial em caso de queda.
   const partPath = `${destination}.part`;
 
   const response = await fetch(url, {
@@ -96,6 +136,7 @@ async function streamDownload(
   await new Promise<void>((resolve, reject) => {
     nodeStream.on('data', (rawChunk: Buffer | Uint8Array) => {
       const chunk = Buffer.isBuffer(rawChunk) ? rawChunk : Buffer.from(rawChunk);
+      // Atualiza o digest em streaming para não reler o arquivo inteiro após o download.
       hash.update(chunk);
       downloadedBytes += chunk.length;
       if (downloadedBytes >= nextReport) {
@@ -119,6 +160,7 @@ async function streamDownload(
     nodeStream.pipe(outStream);
   });
 
+  // Renomeação atômica somente após o flush completo da stream em disco.
   await fs.rename(partPath, destination);
 
   return {
@@ -128,6 +170,11 @@ async function streamDownload(
   };
 }
 
+/**
+ * Ponto de entrada do CLI de download e verificação do manifesto de dados.
+ *
+ * @returns Código de saída POSIX (`0` em sucesso, `1` em falha de integridade ou ausência).
+ */
 async function main(): Promise<number> {
   const options = parseArgs(process.argv.slice(2));
   const manifest = await loadManifest(options.manifestPath);
@@ -158,6 +205,7 @@ async function main(): Promise<number> {
     const { sha256, sizeBytes, lastModified } = await streamDownload(url, target);
 
     if (sha256 !== entry.sha256) {
+      // Só permite atualizar o manifesto quando `--update-manifest` está ativo e a fonte é dinâmica.
       if (options.updateManifest && entry.is_dynamic_upstream) {
         console.log(
           `[UPD]  Upstream snapshot changed for ${entry.file_name}: ${entry.sha256.slice(0, 12)}... -> ${sha256.slice(0, 12)}...`,

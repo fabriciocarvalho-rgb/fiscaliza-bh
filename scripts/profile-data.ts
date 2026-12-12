@@ -1,3 +1,13 @@
+/**
+ * @module scripts/profile-data
+ * CLI para executar o perfilamento estatístico e contábil sobre o CSV consolidado da PBH,
+ * exibindo um resumo por exercício no console e opcionalmente exportando o relatório JSON completo.
+ *
+ * Flags suportadas:
+ * - `--csv <caminho>`: aponta para um CSV alternativo (padrão: `data/raw/dados_abertos_despesas_a_partir_2022.csv`).
+ * - `--output-json <caminho>`: grava o {@link ProfileReport} completo em arquivo JSON.
+ */
+
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { profileCsv } from '../backend/src/ingestion/profiler';
@@ -5,11 +15,20 @@ import { profileCsv } from '../backend/src/ingestion/profiler';
 const REPO_ROOT = path.resolve(__dirname, '..');
 const DEFAULT_CSV = path.join(REPO_ROOT, 'data', 'raw', 'dados_abertos_despesas_a_partir_2022.csv');
 
+/**
+ * Parâmetros aceitos pela linha de comando do script de perfilamento.
+ */
 interface CliArgs {
   csvPath: string;
   outputJson: string | null;
 }
 
+/**
+ * Interpreta os argumentos `--csv` e `--output-json` da linha de comando.
+ *
+ * @param argv Lista de argumentos recebida após o nome do script.
+ * @returns Caminhos resolvidos de entrada e saída opcional.
+ */
 function parseArgs(argv: string[]): CliArgs {
   let csvPath = DEFAULT_CSV;
   let outputJson: string | null = null;
@@ -28,6 +47,13 @@ function parseArgs(argv: string[]): CliArgs {
   return { csvPath, outputJson };
 }
 
+/**
+ * Formata uma string monetária já arredondada (`1234567.89`) com separadores de milhar.
+ * Opera diretamente sobre texto, sem converter para `number`, preservando a precisão exata.
+ *
+ * @param decimalText Valor decimal em formato string produzido por `Decimal.toFixed(2)`.
+ * @returns Representação formatada para leitura humana (ex.: `1,234,567.89`).
+ */
 function formatMoney(decimalText: string): string {
   const parts = decimalText.split('.');
   const integerPart = parts[0] ?? '0';
@@ -36,6 +62,12 @@ function formatMoney(decimalText: string): string {
   return `${grouped}.${fractionPart}`;
 }
 
+/**
+ * Ponto de entrada do CLI de perfilamento: valida a existência do CSV, executa `profileCsv`,
+ * imprime o resumo por exercício e grava o JSON completo quando `--output-json` é informado.
+ *
+ * @returns Código de saída POSIX (`0` em sucesso, `1` se o CSV não existir).
+ */
 async function main(): Promise<number> {
   const { csvPath, outputJson } = parseArgs(process.argv.slice(2));
 

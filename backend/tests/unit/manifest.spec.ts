@@ -1,3 +1,9 @@
+/**
+ * @module tests/unit/manifest
+ * Suíte unitária das rotinas de manifesto (`ingestion/manifest`): cálculo de SHA-256 em streaming,
+ * detecção de ausência/adulteração, contagem de registros CSV e roundtrip do manifesto oficial.
+ */
+
 import type { ManifestFileEntry } from '@fiscaliza-bh/shared';
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
@@ -12,6 +18,9 @@ import {
   verifyLocalFile,
 } from '../../src/ingestion/manifest';
 
+/**
+ * Gera uma entrada de manifesto sintética coerente com o conteúdo em memória informado.
+ */
 function sampleEntry(content: Buffer, fileName = 'sample.csv'): ManifestFileEntry {
   const sha256 = createHash('sha256').update(content).digest('hex');
   return {
@@ -34,6 +43,9 @@ function sampleEntry(content: Buffer, fileName = 'sample.csv'): ManifestFileEntr
 describe('ingestion/manifest', () => {
   const tempDirs: string[] = [];
 
+  /**
+   * Cria um diretório temporário isolado e o registra para limpeza automática no `afterEach`.
+   */
   async function createTempDir(): Promise<string> {
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fiscaliza-manifest-'));
     tempDirs.push(dir);
