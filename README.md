@@ -63,7 +63,7 @@ flowchart LR
 | Release | Entrega                                                                    | Status |
 | ------- | -------------------------------------------------------------------------- | ------ |
 | Fase 0  | Manifesto SHA-256, download em streaming e dicionário de dados (2022–2026) | ✅     |
-| v0.1.0  | Importação idempotente da base oficial no PostgreSQL                       | ⏳     |
+| v0.1.0  | Importação idempotente da base oficial no PostgreSQL                       | ✅     |
 | v0.2.0  | API de consultas determinísticas multi-exercício                           | ⏳     |
 | v0.3.0  | Busca textual e interface com gráficos                                     | ⏳     |
 | v0.4.0  | Perguntas em linguagem natural                                             | ⏳     |

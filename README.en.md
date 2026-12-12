@@ -63,7 +63,7 @@ flowchart LR
 | Release | Deliverable                                                          | Status |
 | ------- | -------------------------------------------------------------------- | ------ |
 | Phase 0 | SHA-256 manifest, streaming downloader & data dictionary (2022–2026) | ✅     |
-| v0.1.0  | Idempotent PostgreSQL import pipeline                                | ⏳     |
+| v0.1.0  | Idempotent PostgreSQL import pipeline                                | ✅     |
 | v0.2.0  | Multi-year deterministic query API                                   | ⏳     |
 | v0.3.0  | Full-text search and UI with charts                                  | ⏳     |
 | v0.4.0  | Natural-language questions                                           | ⏳     |
