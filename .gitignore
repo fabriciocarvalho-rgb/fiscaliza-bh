@@ -1,0 +1,37 @@
+# --- Node / TypeScript ---
+node_modules/
+dist/
+coverage/
+.swc-cache/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Data ---
+# Official raw files are downloaded via scripts/download-data.ts and verified
+# against data/manifests/*.json (SHA-256). Small test fixtures live in
+# backend/tests/fixtures and ARE versioned.
+data/raw/*
+!data/raw/.gitkeep
+data/normalized/*
+!data/normalized/.gitkeep
+
+# --- Local LLM weights ---
+models/
+*.gguf
+
+# --- Logs ---
+logs/
+*.log
+
+# --- OS / Editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
