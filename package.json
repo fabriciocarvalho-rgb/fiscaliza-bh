@@ -18,11 +18,15 @@
     "data:download": "tsx scripts/download-data.ts",
     "data:verify": "tsx scripts/download-data.ts --verify-only",
     "data:profile": "tsx scripts/profile-data.ts",
+    "db:generate": "npm run db:generate --workspace=@fiscaliza-bh/backend",
+    "db:migrate": "tsx scripts/migrate-db.ts",
+    "db:import": "tsx scripts/import-data.ts",
     "typecheck": "npm run build --workspace=@fiscaliza-bh/shared && npm run typecheck --workspace=@fiscaliza-bh/backend && tsc -p scripts/tsconfig.json --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run build --workspace=@fiscaliza-bh/shared && npm run test --workspace=@fiscaliza-bh/backend",
+    "test:integration": "npm run build --workspace=@fiscaliza-bh/shared && npm run test:integration --workspace=@fiscaliza-bh/backend",
     "test:cov": "npm run build --workspace=@fiscaliza-bh/shared && npm run test:cov --workspace=@fiscaliza-bh/backend"
   },
   "devDependencies": {

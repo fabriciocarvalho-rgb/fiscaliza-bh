@@ -1,0 +1,744 @@
+{
+  "id": "da985ea8-277c-45e2-bc9c-5b097437ace3",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.commitments": {
+      "name": "commitments",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "commitment_year": {
+          "name": "commitment_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "commitment_uo_code": {
+          "name": "commitment_uo_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "commitment_number": {
+          "name": "commitment_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "commitment_date": {
+          "name": "commitment_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "committed_amount": {
+          "name": "committed_amount",
+          "type": "numeric(19, 4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "legal_instrument_code": {
+          "name": "legal_instrument_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bidding_year": {
+          "name": "bidding_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bidding_modality_code": {
+          "name": "bidding_modality_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bidding_number": {
+          "name": "bidding_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "description_raw": {
+          "name": "description_raw",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description_masked": {
+          "name": "description_masked",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description_normalized": {
+          "name": "description_normalized",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "budget_classification": {
+          "name": "budget_classification",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uo_code": {
+          "name": "uo_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uo_name": {
+          "name": "uo_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uo_name_normalized": {
+          "name": "uo_name_normalized",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ua_code": {
+          "name": "ua_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ua_name": {
+          "name": "ua_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "function_code": {
+          "name": "function_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subfunction_code": {
+          "name": "subfunction_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subfunction_name": {
+          "name": "subfunction_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "program_code": {
+          "name": "program_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "program_name": {
+          "name": "program_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "action_code": {
+          "name": "action_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "action_name": {
+          "name": "action_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subaction_code": {
+          "name": "subaction_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subaction_name": {
+          "name": "subaction_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expense_nature_code": {
+          "name": "expense_nature_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "economic_category_code": {
+          "name": "economic_category_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "economic_category_name": {
+          "name": "economic_category_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expense_group_code": {
+          "name": "expense_group_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expense_group_name": {
+          "name": "expense_group_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "application_modality_code": {
+          "name": "application_modality_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "application_modality_name": {
+          "name": "application_modality_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expense_element_code": {
+          "name": "expense_element_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expense_element_name": {
+          "name": "expense_element_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expense_item_code": {
+          "name": "expense_item_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expense_item_name": {
+          "name": "expense_item_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "funding_source_code": {
+          "name": "funding_source_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "funding_source_name": {
+          "name": "funding_source_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "siafic_source_group_code": {
+          "name": "siafic_source_group_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "siafic_source_group_name": {
+          "name": "siafic_source_group_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "commitments_natural_key_uidx": {
+          "name": "commitments_natural_key_uidx",
+          "columns": [
+            {
+              "expression": "commitment_year",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "commitment_uo_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "commitment_number",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "commitments_uo_norm_idx": {
+          "name": "commitments_uo_norm_idx",
+          "columns": [
+            {
+              "expression": "uo_name_normalized",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "commitments_uo_code_idx": {
+          "name": "commitments_uo_code_idx",
+          "columns": [
+            {
+              "expression": "uo_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.expense_payments": {
+      "name": "expense_payments",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "commitment_id": {
+          "name": "commitment_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_file_id": {
+          "name": "source_file_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "row_hash": {
+          "name": "row_hash",
+          "type": "char(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fiscal_year": {
+          "name": "fiscal_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "committed_cancelled_amount": {
+          "name": "committed_cancelled_amount",
+          "type": "numeric(19, 4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "settlement_year": {
+          "name": "settlement_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "settlement_uo_code": {
+          "name": "settlement_uo_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "settlement_number": {
+          "name": "settlement_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "settlement_date": {
+          "name": "settlement_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "settled_amount": {
+          "name": "settled_amount",
+          "type": "numeric(19, 4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "settled_cancelled_amount": {
+          "name": "settled_cancelled_amount",
+          "type": "numeric(19, 4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "payment_order_year": {
+          "name": "payment_order_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "payment_order_number": {
+          "name": "payment_order_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "payment_date": {
+          "name": "payment_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "paid_amount": {
+          "name": "paid_amount",
+          "type": "numeric(19, 4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "supplier_name": {
+          "name": "supplier_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "supplier_name_normalized": {
+          "name": "supplier_name_normalized",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "supplier_document": {
+          "name": "supplier_document",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "supplier_document_masked": {
+          "name": "supplier_document_masked",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "supplier_type": {
+          "name": "supplier_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'UNKNOWN'"
+        },
+        "source_row_number": {
+          "name": "source_row_number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "expense_payments_commitment_id_idx": {
+          "name": "expense_payments_commitment_id_idx",
+          "columns": [
+            {
+              "expression": "commitment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "expense_payments_fiscal_year_idx": {
+          "name": "expense_payments_fiscal_year_idx",
+          "columns": [
+            {
+              "expression": "fiscal_year",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "expense_payments_payment_date_idx": {
+          "name": "expense_payments_payment_date_idx",
+          "columns": [
+            {
+              "expression": "payment_date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "expense_payments_year_date_idx": {
+          "name": "expense_payments_year_date_idx",
+          "columns": [
+            {
+              "expression": "fiscal_year",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "payment_date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "expense_payments_supplier_doc_idx": {
+          "name": "expense_payments_supplier_doc_idx",
+          "columns": [
+            {
+              "expression": "supplier_document",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "expense_payments_supplier_name_norm_idx": {
+          "name": "expense_payments_supplier_name_norm_idx",
+          "columns": [
+            {
+              "expression": "supplier_name_normalized",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "expense_payments_commitment_id_commitments_id_fk": {
+          "name": "expense_payments_commitment_id_commitments_id_fk",
+          "tableFrom": "expense_payments",
+          "tableTo": "commitments",
+          "columnsFrom": [
+            "commitment_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "expense_payments_source_file_id_source_files_id_fk": {
+          "name": "expense_payments_source_file_id_source_files_id_fk",
+          "tableFrom": "expense_payments",
+          "tableTo": "source_files",
+          "columnsFrom": [
+            "source_file_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "expense_payments_row_hash_unique": {
+          "name": "expense_payments_row_hash_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "row_hash"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.source_files": {
+      "name": "source_files",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "file_name": {
+          "name": "file_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_url": {
+          "name": "source_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "release_url": {
+          "name": "release_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sha256": {
+          "name": "sha256",
+          "type": "char(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "size_bytes": {
+          "name": "size_bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "row_count": {
+          "name": "row_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "imported_rows": {
+          "name": "imported_rows",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "skipped_rows": {
+          "name": "skipped_rows",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'importing'"
+        },
+        "error_message": {
+          "name": "error_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "downloaded_at": {
+          "name": "downloaded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "imported_at": {
+          "name": "imported_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "source_files_sha256_unique": {
+          "name": "source_files_sha256_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "sha256"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

@@ -1,0 +1,7 @@
+backend/drizzle/
+package-lock.json
+data/
+logs/
+dist/
+coverage/
+.swc-cache/
