@@ -15,7 +15,10 @@
   "scripts": {
     "build": "npm run build --workspace=@fiscaliza-bh/shared && npm run build --workspace=@fiscaliza-bh/backend",
     "dev:backend": "npm run dev --workspace=@fiscaliza-bh/backend",
-    "typecheck": "npm run build --workspace=@fiscaliza-bh/shared && npm run typecheck --workspace=@fiscaliza-bh/backend",
+    "data:download": "tsx scripts/download-data.ts",
+    "data:verify": "tsx scripts/download-data.ts --verify-only",
+    "data:profile": "tsx scripts/profile-data.ts",
+    "typecheck": "npm run build --workspace=@fiscaliza-bh/shared && npm run typecheck --workspace=@fiscaliza-bh/backend && tsc -p scripts/tsconfig.json --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
