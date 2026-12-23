@@ -5,7 +5,7 @@ import type { HealthResponse } from '@fiscaliza-bh/shared';
 /**
  * Versão semântica corrente da API exposta na documentação OpenAPI e no endpoint `/health`.
  */
-export const APP_VERSION = '0.0.1';
+export const APP_VERSION = '0.2.0';
 
 /**
  * Controlador responsável pelo endpoint de verificação de disponibilidade do serviço (`GET /health`).

@@ -10,5 +10,6 @@ Registros curtos das decisões técnicas relevantes do projeto: contexto, decis�
 | [0004](0004-local-llm-outside-docker.md)              | LLM local executado fora do Docker por padrão                             | Aceita |
 | [0005](0005-typescript-monorepo-nestjs-react.md)      | Monorepo TypeScript com NestJS e React + Vite                             | Aceita |
 | [0006](0006-ckan-consolidated-expenses-multi-year.md) | Adoção da Despesa Consolidada do CKAN e ampliação multi-exercício (2022+) | Aceita |
+| [0007](0007-postgresql-fts-and-pragmatic-ddd.md)      | PostgreSQL Full-Text Search e DDD tático enxuto com CQRS leve             | Aceita |
 
 Novos ADRs: copie [`template.md`](template.md) e use o próximo número.
